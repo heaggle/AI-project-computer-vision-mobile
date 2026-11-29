@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useCamera } from './hooks/useCamera'
+import { useInstallPrompt } from './hooks/useInstallPrompt'
 import { loadHandLandmarker, detectHands, type Landmark } from './lib/handDetector'
 import { countFingers } from './lib/countFingers'
 import './App.css'
@@ -26,6 +27,7 @@ export default function App() {
     canSwitch,
   } = useCamera()
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const { canInstall, promptInstall } = useInstallPrompt()
   const [modelState, setModelState] = useState<ModelState>('loading')
   const [modelError, setModelError] = useState<string | null>(null)
   const [count, setCount] = useState<number | null>(null)
@@ -113,6 +115,12 @@ export default function App() {
             aria-label="Basculer la caméra"
           >
             🔄
+          </button>
+        )}
+
+        {canInstall && (
+          <button className="install-btn" onClick={promptInstall}>
+            ⬇️ Installer l'app
           </button>
         )}
 
