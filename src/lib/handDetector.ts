@@ -16,7 +16,12 @@ let landmarker: HandLandmarker | null = null
 export async function loadHandLandmarker(): Promise<HandLandmarker> {
   if (landmarker) return landmarker
 
-  const wasmBase = new URL('/wasm/', window.location.origin).toString()
+  // Important : pas de slash final ici. `FilesetResolver.forVisionTasks` ajoute
+  // lui-même un `/` avant le nom du fichier. Avec `/wasm/` on obtiendrait
+  // `/wasm//vision_wasm_internal.js` (double slash) : ça passe en ligne (le
+  // serveur normalise) mais plus hors ligne, car le Service Worker ne retrouve
+  // pas l'entrée pré-cachée `wasm/vision_wasm_internal.js`.
+  const wasmBase = new URL('/wasm', window.location.origin).toString()
   const modelUrl = new URL('/models/hand_landmarker.task', window.location.origin).toString()
 
   const vision = await FilesetResolver.forVisionTasks(wasmBase)

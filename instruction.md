@@ -135,7 +135,8 @@ export async function loadClassifier(
 ): Promise<ImageClassifier> {
   if (classifier) return classifier
 
-  const wasmBase = new URL('/wasm/', window.location.origin).toString()
+  // Pas de slash final : `forVisionTasks` ajoute déjà un `/` (sinon `/wasm//…`).
+  const wasmBase = new URL('/wasm', window.location.origin).toString()
   const modelUrl = new URL(modelFile, window.location.origin).toString()
   const vision = await FilesetResolver.forVisionTasks(wasmBase)
 
